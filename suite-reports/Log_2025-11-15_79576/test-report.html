@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Execution Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px 40px;
+            background: #f8f9fa;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .label {
+            color: #6c757d;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-card.total .number { color: #667eea; }
+        .stat-card.passed .number { color: #10b981; }
+        .stat-card.failed .number { color: #ef4444; }
+        .stat-card.skipped .number { color: #f59e0b; }
+
+        .progress-bar {
+            margin: 30px 40px;
+            background: #e5e7eb;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .tests-table {
+            margin: 20px 40px 40px 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+
+        .test-row {
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .test-row:hover {
+            background: #f3f4f6;
+        }
+
+        .test-row td {
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-badge.passed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-badge.failed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-badge.skipped {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .expand-icon {
+            text-align: center;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .test-details {
+            background: #f9fafb;
+        }
+
+        .details-container {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-item, .error-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .error-item {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .timestamp {
+            font-size: 0.85em;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+
+        .screenshots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .screenshot-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .screenshot-card:hover {
+            transform: scale(1.05);
+        }
+
+        .screenshot-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .screenshot-card .caption {
+            padding: 10px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+
+        .footer {
+            background: #1f2937;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .screenshots {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎭 Test Execution Report</h1>
+            <p class="subtitle">Process ID: 79576 | Generated: 11/15/2025, 8:31:53 PM</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card total">
+                <div class="number">3</div>
+                <div class="label">Total Tests</div>
+            </div>
+            <div class="stat-card passed">
+                <div class="number">3</div>
+                <div class="label">Passed</div>
+            </div>
+            <div class="stat-card failed">
+                <div class="number">0</div>
+                <div class="label">Failed</div>
+            </div>
+            <div class="stat-card skipped">
+                <div class="number">0</div>
+                <div class="label">Skipped</div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 100.00%">
+                100.00% Pass Rate
+            </div>
+        </div>
+
+        <div class="tests-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Test Name</th>
+                        <th>Status</th>
+                        <th>Duration</th>
+                        <th>Start Time</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+        <tr class="test-row passed" onclick="toggleDetails('test-0')">
+          <td>✅ Verify Title</td>
+          <td><span class="status-badge passed">PASSED</span></td>
+          <td>4.70s</td>
+          <td>11/15/2025, 8:31:33 PM</td>
+          <td class="expand-icon">▼</td>
+        </tr>
+        <tr id="test-0" class="test-details" style="display: none;">
+          <td colspan="5">
+            <div class="details-container">
+              
+        <div class="section">
+          <div class="section-title">📋 Test Steps</div>
+          
+            <div class="step-item">
+              <div class="timestamp">8:31:38 PM</div>
+              <div>STEP: Fetching page title</div>
+            </div>
+          
+        </div>
+      
+            </div>
+          </td>
+        </tr>
+      
+        <tr class="test-row passed" onclick="toggleDetails('test-1')">
+          <td>✅ Assign Leave to: John</td>
+          <td><span class="status-badge passed">PASSED</span></td>
+          <td>6.21s</td>
+          <td>11/15/2025, 8:31:39 PM</td>
+          <td class="expand-icon">▼</td>
+        </tr>
+        <tr id="test-1" class="test-details" style="display: none;">
+          <td colspan="5">
+            <div class="details-container">
+              
+        <div class="section">
+          <div class="section-title">📋 Test Steps</div>
+          
+            <div class="step-item">
+              <div class="timestamp">8:31:42 PM</div>
+              <div>STEP: Navigating to Assign Leave page</div>
+            </div>
+          
+            <div class="step-item">
+              <div class="timestamp">8:31:44 PM</div>
+              <div>STEP: Assigning leave to John</div>
+            </div>
+          
+        </div>
+      
+        <div class="section">
+          <div class="section-title">📸 Screenshots</div>
+          <div class="screenshots">
+            
+                <div class="screenshot-card">
+                  <img src="screenshots/info-2025-11-15-1763218902335-1.png" alt="Screenshot 1" onclick="viewScreenshot('screenshots/info-2025-11-15-1763218902335-1.png')">
+                  <div class="caption">info-2025-11-15-1763218902335-1.png</div>
+                </div>
+              
+          </div>
+        </div>
+      
+            </div>
+          </td>
+        </tr>
+      
+        <tr class="test-row passed" onclick="toggleDetails('test-2')">
+          <td>✅ Add Employee: Yash Sutar</td>
+          <td><span class="status-badge passed">PASSED</span></td>
+          <td>7.08s</td>
+          <td>11/15/2025, 8:31:45 PM</td>
+          <td class="expand-icon">▼</td>
+        </tr>
+        <tr id="test-2" class="test-details" style="display: none;">
+          <td colspan="5">
+            <div class="details-container">
+              
+        <div class="section">
+          <div class="section-title">📋 Test Steps</div>
+          
+            <div class="step-item">
+              <div class="timestamp">8:31:48 PM</div>
+              <div>STEP: Navigating to PIM page</div>
+            </div>
+          
+            <div class="step-item">
+              <div class="timestamp">8:31:50 PM</div>
+              <div>STEP: Opening Add Employee section</div>
+            </div>
+          
+            <div class="step-item">
+              <div class="timestamp">8:31:51 PM</div>
+              <div>STEP: Adding employee: Yash Sutar</div>
+            </div>
+          
+        </div>
+      
+        <div class="section">
+          <div class="section-title">📸 Screenshots</div>
+          <div class="screenshots">
+            
+                <div class="screenshot-card">
+                  <img src="screenshots/info-2025-11-15-1763218908941-1.png" alt="Screenshot 1" onclick="viewScreenshot('screenshots/info-2025-11-15-1763218908941-1.png')">
+                  <div class="caption">info-2025-11-15-1763218908941-1.png</div>
+                </div>
+              
+                <div class="screenshot-card">
+                  <img src="screenshots/info-2025-11-15-1763218911591-2.png" alt="Screenshot 2" onclick="viewScreenshot('screenshots/info-2025-11-15-1763218911591-2.png')">
+                  <div class="caption">info-2025-11-15-1763218911591-2.png</div>
+                </div>
+              
+          </div>
+        </div>
+      
+            </div>
+          </td>
+        </tr>
+      
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>Generated by Playwright Test Framework | Folder: Log_2025-11-15_79576</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleDetails(id) {
+            const element = document.getElementById(id);
+            const isVisible = element.style.display !== 'none';
+            element.style.display = isVisible ? 'none' : 'table-row';
+        }
+
+        function viewScreenshot(path) {
+            window.open(path, '_blank');
+        }
+    </script>
+</body>
+</html>

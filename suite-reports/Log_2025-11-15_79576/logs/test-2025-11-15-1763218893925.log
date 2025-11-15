@@ -1,0 +1,43 @@
+[2025-11-15T15:01:33.927Z] [INFO] 
+================================================================================
+▶️  TEST STARTED: Verify Title
+================================================================================
+[2025-11-15T15:01:33.929Z] [INFO] Navigating to: https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+[2025-11-15T15:01:38.615Z] [INFO] STEP: Fetching page title
+[2025-11-15T15:01:38.628Z] [INFO] ✅ TEST PASSED: Verify Title
+================================================================================
+
+[2025-11-15T15:01:38.698Z] [INFO] Page loaded successfully
+📸 Screenshot: /home/sumitwadkar/Downloads/desktop/Playwright/suite-reports/Log_2025-11-15_79576/screenshots/info-2025-11-15-1763218898603-1.png
+[2025-11-15T15:01:38.752Z] [INFO] Page Title: OrangeHRM
+📸 Screenshot: /home/sumitwadkar/Downloads/desktop/Playwright/suite-reports/Log_2025-11-15_79576/screenshots/info-2025-11-15-1763218898624-2.png
+[2025-11-15T15:01:39.099Z] [INFO] 
+================================================================================
+▶️  TEST STARTED: Assign Leave to: John
+================================================================================
+[2025-11-15T15:01:39.100Z] [INFO] Navigating to: https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+[2025-11-15T15:01:42.337Z] [INFO] STEP: Navigating to Assign Leave page
+[2025-11-15T15:01:42.420Z] [INFO] Page loaded successfully
+📸 Screenshot: /home/sumitwadkar/Downloads/desktop/Playwright/suite-reports/Log_2025-11-15_79576/screenshots/info-2025-11-15-1763218902335-1.png
+[2025-11-15T15:01:44.279Z] [INFO] STEP: Assigning leave to John
+[2025-11-15T15:01:45.314Z] [INFO] ✅ TEST PASSED: Assign Leave to: John
+================================================================================
+
+[2025-11-15T15:01:45.407Z] [INFO] Leave assigned successfully for John
+📸 Screenshot: /home/sumitwadkar/Downloads/desktop/Playwright/suite-reports/Log_2025-11-15_79576/screenshots/info-2025-11-15-1763218905312-2.png
+[2025-11-15T15:01:45.739Z] [INFO] 
+================================================================================
+▶️  TEST STARTED: Add Employee: Yash Sutar
+================================================================================
+[2025-11-15T15:01:45.741Z] [INFO] Navigating to: https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+[2025-11-15T15:01:48.942Z] [INFO] STEP: Navigating to PIM page
+[2025-11-15T15:01:49.020Z] [INFO] Page loaded successfully
+📸 Screenshot: /home/sumitwadkar/Downloads/desktop/Playwright/suite-reports/Log_2025-11-15_79576/screenshots/info-2025-11-15-1763218908941-1.png
+[2025-11-15T15:01:50.330Z] [INFO] STEP: Opening Add Employee section
+[2025-11-15T15:01:51.680Z] [INFO] STEP: Adding employee: Yash Sutar
+📸 Screenshot: /home/sumitwadkar/Downloads/desktop/Playwright/suite-reports/Log_2025-11-15_79576/screenshots/info-2025-11-15-1763218911591-2.png
+[2025-11-15T15:01:52.817Z] [INFO] ✅ TEST PASSED: Add Employee: Yash Sutar
+================================================================================
+
+[2025-11-15T15:01:53.313Z] [INFO] Employee added: Yash Sutar
+📸 Screenshot: /home/sumitwadkar/Downloads/desktop/Playwright/suite-reports/Log_2025-11-15_79576/screenshots/info-2025-11-15-1763218912815-3.png
